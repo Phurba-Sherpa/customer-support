@@ -77,6 +77,10 @@ def create_app() -> FastAPI:
             "name": "agent",
             "description": "AI agent WebSocket endpoint for real-time chat",
         },
+        {
+            "name": "page",
+            "description": "AI agent WebSocket endpoint for real-time chat",
+        },
     ]
 
     app = FastAPI(
@@ -101,15 +105,11 @@ A digital customer support
         docs_url=docs_url,
         redoc_url=redoc_url,
         openapi_tags=openapi_tags,
-        contact={
-            "name": "Phurba Sherpa",
-            "email": "phurba1404@gmail.com",
-        },
         license_info={
             "name": "MIT",
             "identifier": "MIT",
         },
-        # lifespan=lifespan,
+        lifespan=lifespan,
         default_response_class=ORJSONResponse,
     )
     # Logfire instrumentation

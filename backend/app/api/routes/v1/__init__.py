@@ -1,14 +1,11 @@
 """API v1 router aggregation."""
+
 # ruff: noqa: I001 - Imports structured for Jinja2 template conditionals
 
 from fastapi import APIRouter
 
-from app.api.routes.v1 import health
-from app.api.routes.v1 import auth, users
-from app.api.routes.v1 import sessions
-from app.api.routes.v1 import items
-from app.api.routes.v1 import conversations
-from app.api.routes.v1 import agent
+from app.api.routes.v1 import (agent, auth, conversations, health, items, page,
+                               sessions, users)
 
 v1_router = APIRouter()
 
@@ -28,7 +25,12 @@ v1_router.include_router(sessions.router, prefix="/sessions", tags=["sessions"])
 v1_router.include_router(items.router, prefix="/items", tags=["items"])
 
 # Conversation routes (AI chat persistence)
-v1_router.include_router(conversations.router, prefix="/conversations", tags=["conversations"])
+v1_router.include_router(
+    conversations.router, prefix="/conversations", tags=["conversations"]
+)
 
 # AI Agent routes
 v1_router.include_router(agent.router, tags=["agent"])
+
+# Page routes
+v1_router.include_router(page.router, prefix="/page", tags=["page"])
